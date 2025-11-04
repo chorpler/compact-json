@@ -81,6 +81,8 @@ class FormattedNode:
 
 
 def _fixed_value(value: str, num_decimals: int) -> str:
+    if value is None or value == "null" or value == JsonValueKind.NULL or value == JsonValueKind.UNDEFINED:
+        return "null"
     if "e" in value:
         return value
 
@@ -89,6 +91,7 @@ def _fixed_value(value: str, num_decimals: int) -> str:
     try:
         return str(Decimal(value).quantize(Decimal(quantize_str)))
     except InvalidOperation:  # pragma: no cover
+        print(f"_fixed_value: InvalidOperation quantizing value '{value}' with num_decimals '{num_decimals}' with '{quantize_str}'", file=sys.stderr)
         warnings.warn(
             "handled quantize error (please report an issue)",
             RuntimeWarning,

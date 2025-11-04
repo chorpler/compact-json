@@ -26,5 +26,11 @@ src/*.egg-info
 .venv
 build
 
-# Local
+# Local
 *.ignore
+
+# IDEs
+.idea
+.vscode
+.history
+.run

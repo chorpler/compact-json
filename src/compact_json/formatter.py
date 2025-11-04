@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import sys
 import json
 import logging
 import re
 import warnings
+import traceback
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 from enum import Enum, IntEnum, auto
@@ -379,7 +381,7 @@ class Formatter:
     def format_simple(self: Formatter, depth: int, element: object) -> FormattedNode:
         """Format a JSON element other than an list or dict."""
         simple_node = FormattedNode()
-        simple_node.value = json.dumps(element, ensure_ascii=self.ensure_ascii)
+        simple_node.value = json.dumps(element, ensure_ascii=self.ensure_ascii, default=str)
         simple_node.value_length = self.str_len(simple_node.value)
         simple_node.complexity = 0
         simple_node.depth = depth
@@ -443,7 +445,7 @@ class Formatter:
                     stacklevel=2,
                 )
             k = str(k)  # noqa: PLW2901
-            elem.name = json.dumps(k, ensure_ascii=self.ensure_ascii)
+            elem.name = json.dumps(k, ensure_ascii=self.ensure_ascii, default=str)
             elem.name_length = self.str_len(elem.name)
             if k in keys:
                 warnings.warn(
